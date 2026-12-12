@@ -2,6 +2,7 @@
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import logging
+import os
 from urllib.parse import parse_qs, unquote, urlsplit
 
 from .codec import MAX_BODY, decode, encode
@@ -115,6 +116,9 @@ class Handler(BaseHTTPRequestHandler):
 
 def serve(app, host, port):
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s")
+    # Offload WAL checkpoint I/O from request transactions for the concurrency
+    # SLA; set SERVICE_CHECKPOINT_INTERVAL=0 to keep SQLite's default checkpointing.
+    app.storage.start_checkpoint_loop(float(os.getenv("SERVICE_CHECKPOINT_INTERVAL", "3")))
     with ApiServer((host, port), app) as server:
         LOGGER.info("Listening on %s:%s", *server.server_address)
         try:

@@ -16,6 +16,12 @@
 | `diagnose-lift-booking-window`、`record-evidence-diagnostic` | 根据有效来源计算期望值与实际观测，保存同一问题的核对过程 |
 | `open-lift-access-question`、`refine-evidence-question` | 保存首次问题，并按当前回合号提交追问 |
 | `prepare-evidence-copy`、`issue-evidence-copy` | 基于可交付回合生成摘要，签发前重新校对证明 |
+| `seed-handover-shift`、`record-handover-check`、`register-handover-retry`、`reconcile-shift-handover` | 建立 12 份问询各 5 次核对（60 次，40 可约/20 待补），按稳定范围/渠道/主办方核对续证后交班 0 次的差异，重试登记不重复计数 |
+| `draft-review-pack`、`read-review-draft` | 按包号出固定 6 名额草稿，冻结六项判断与日期，草稿事后仍可回看 |
+| `acknowledge-review-draft`、`record-pack-preparation` | 下一班看过草稿后备料，逐槽记录且签署后不丢失 |
+| `publish-handover-correction` | 发布更正材料并把指定核对从可约转为待补 |
+| `sign-review-pack`、`read-signed-review-pack`、`compare-review-packs` | 班长按签署时点状态签署并落决定依据；待补不得当可办；被另一包在覆盖单数与新转待补上双维不劣且一项更多的较差包不得接受 |
+| `current-handover-list` | 下一班当前名单；权限收窄后遮蔽受限原文与指标，草稿仍回看六项与不含限阅的次数 |
 
 资料架中的版次以已发布指针为准，同一草案保留当时的底稿与逐条验收结果。更正草案只替换或撤下指定来源，正常材料随版次继承。标题、原文和结构化条件进带权倒排，候选按业务匹配度、词项分值和来源编号排序。公开引文返回文档版本和读者的引用指印。任何新发布或权限纪元变化都会使旧版证明失效。
 

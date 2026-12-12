@@ -45,22 +45,37 @@ service/             业务服务包
     audiences.py       Maintain current audience profiles with sponsor and channel constraints.
     decisions.py       Use structured domain evidence and preserve exact quoted provenance.
     desk.py            Capture follow-up questions and enforce reviewed handoff state transitions.
+    handover.py        Shift review packs: six-slot drafts, preparation, corrections, signing basis, dominance and reader masking.
     index.py           Retrieve snapshot-local evidence and produce extractive, reader-bound proofs.
     releases.py        Stage immutable source snapshots and cut over atomically to a reviewed edition.
     workflow.py        Wire each guide's actions through the same transactional operator interface.
 tests/               领域规则、持久化、HTTP 与 CLI 的回归测试
-fixtures/            演示步骤及可复用业务示例输入
+fixtures/            演示步骤及可复用业务示例输入（含 handover-pack.json 交班复核包场景）
+scripts/             运维与验收脚本（load_review_packs.py：12 路 40 包 30 分钟浸泡）
 docs/                API、运维与业务操作步骤
 examples/            可执行的 HTTP 请求样例
 Dockerfile           Python 3.11.2 slim 镜像构建
 compose.yaml         本机 API 服务、健康检查和 SQLite 命名卷
 requirements.txt     依赖清单
 pyproject.toml       Python 版本及项目元数据
-Makefile             test、demo 和 run 快捷命令
+Makefile             test、demo、run、handover-demo 和 load-handover 快捷命令
 ```
 
 ## 操作资料
 
 - [HTTP 接口](docs/API.md)与[HTTP 示例请求](examples/actions.http)
 - [端到端演示](docs/SCENARIO.md)
+- [交班复核包](docs/HANDOVER_PACK.md)：12 问询×5 核对、6 名额草稿/备料/签署、主导包规则、限阅遮蔽、重试去重与 12 路 40 包 30 分钟浸泡
 - [备份与恢复](docs/OPERATIONS.md)
+
+## 交班复核包快速体验
+
+```sh
+python3 -m service --db state/handover.sqlite3 seed-handover-shift --json '{}'
+python3 -m service --db state/handover.sqlite3 demo --scenario fixtures/handover-pack.json
+python3 scripts/load_review_packs.py --mode http-inproc --duration 20
+```
+
+`fixtures/handover-pack.json` 以 24 步走完 P1：6 项草稿 → 下一班备料 →
+四份更正使 5 项转待补 → 班长按签署时点签署（保留草稿回看、决定依据与值班员
+继续备料指引）→ 权限收窄后的三级遮蔽 → P2 因被 P1 主导而拒绝签署。

@@ -1,0 +1,131 @@
+@base = http://127.0.0.1:20018
+
+### 0. 健康检查
+GET {{base}}/health
+
+### 1. 播种验收世界：12 问询 × 5 核对 = 60（40 可约 / 20 待补）
+POST {{base}}/v1/actions/seed-handover-shift
+Content-Type: application/json
+
+{}
+
+### 2. 核对续证异常：实际 60 次 vs 交班记录 0 次
+POST {{base}}/v1/actions/reconcile-shift-handover
+Content-Type: application/json
+
+{"shelf": "willow-desk"}
+
+### 3. P1 按包号出草稿，固定 6 个名额（草稿时六项均为可约）
+POST {{base}}/v1/actions/draft-review-pack
+Content-Type: application/json
+
+{
+  "shelf": "willow-desk",
+  "pack": "P1",
+  "actor": "morning-clerk",
+  "channel": "pool-desk",
+  "shift": "morning",
+  "items": ["C-Q01-1", "C-Q02-1", "C-Q03-1", "C-Q04-1", "C-Q05-1", "C-Q06-1"]
+}
+
+### 4. 下一班看过草稿并确认
+POST {{base}}/v1/actions/acknowledge-review-draft
+Content-Type: application/json
+
+{"shelf": "willow-desk", "pack": "P1", "actor": "next-clerk", "channel": "pool-desk"}
+
+### 5. 值班员按草稿登记备料（记录签署后仍保留）
+POST {{base}}/v1/actions/record-pack-preparation
+Content-Type: application/json
+
+{
+  "shelf": "willow-desk",
+  "pack": "P1",
+  "actor": "next-clerk",
+  "channel": "pool-desk",
+  "items": [
+    {"check": "C-Q01-1", "status": "started"},
+    {"check": "C-Q06-1", "status": "preparing"}
+  ]
+}
+
+### 6. 四份更正材料发布（共 5 项可约转待补）
+POST {{base}}/v1/actions/publish-handover-correction
+Content-Type: application/json
+
+{"shelf": "willow-desk", "correction": "CORR-1", "actor": "shift-leader", "targets": ["C-Q01-1"]}
+
+###
+POST {{base}}/v1/actions/publish-handover-correction
+Content-Type: application/json
+
+{"shelf": "willow-desk", "correction": "CORR-2", "actor": "shift-leader", "targets": ["C-Q02-1"]}
+
+###
+POST {{base}}/v1/actions/publish-handover-correction
+Content-Type: application/json
+
+{"shelf": "willow-desk", "correction": "CORR-3", "actor": "shift-leader", "targets": ["C-Q03-1", "C-Q04-1"]}
+
+###
+POST {{base}}/v1/actions/publish-handover-correction
+Content-Type: application/json
+
+{"shelf": "willow-desk", "correction": "CORR-4", "actor": "shift-leader", "targets": ["C-Q05-1"]}
+
+### 7. 班长进入签署并签署（返回决定依据与值班员继续备料指引）
+POST {{base}}/v1/actions/enter-pack-signing
+Content-Type: application/json
+
+{"shelf": "willow-desk", "pack": "P1", "actor": "shift-leader", "channel": "pool-desk"}
+
+###
+POST {{base}}/v1/actions/sign-review-pack
+Content-Type: application/json
+
+{"shelf": "willow-desk", "pack": "P1", "actor": "shift-leader", "channel": "pool-desk"}
+
+### 8. 草稿仍按 P1 时点回看六项、判断与日期
+POST {{base}}/v1/actions/read-review-draft
+Content-Type: application/json
+
+{"shelf": "willow-desk", "pack": "P1", "actor": "shift-leader", "channel": "pool-desk"}
+
+### 9. 下一班当前名单（班长全量）
+POST {{base}}/v1/actions/current-handover-list
+Content-Type: application/json
+
+{"shelf": "willow-desk", "actor": "shift-leader", "channel": "pool-desk"}
+
+### 10. 权限收窄：next-clerk 新epoch去掉 handover-limited
+POST {{base}}/v1/actions/register-audience
+Content-Type: application/json
+
+{
+  "shelf": "willow-desk",
+  "actor": "next-clerk",
+  "expected_epoch": 1,
+  "expires": 240,
+  "role": "editor",
+  "channels": ["pool-desk"],
+  "scopes": ["handover-review"],
+  "sponsor": "willow-org"
+}
+
+### 11. 收窄后回看草稿：六项骨架与不含限阅的次数仍在
+POST {{base}}/v1/actions/read-review-draft
+Content-Type: application/json
+
+{"shelf": "willow-desk", "pack": "P1", "actor": "next-clerk", "channel": "pool-desk"}
+
+### 12. 收窄后读取签署包：受限原文与指标遮蔽、决定依据不返回
+POST {{base}}/v1/actions/read-signed-review-pack
+Content-Type: application/json
+
+{"shelf": "willow-desk", "pack": "P1", "actor": "next-clerk", "channel": "pool-desk"}
+
+### 13. 同一核对重试登记不重复计数
+POST {{base}}/v1/actions/register-handover-retry
+Content-Type: application/json
+
+{"shelf": "willow-desk", "check": "C-Q01-1", "retry": "retry-001", "actor": "next-clerk"}

@@ -1,0 +1,195 @@
+[
+  {
+    "action": "seed-handover-shift",
+    "data": {},
+    "expect": {
+      "inquiry_count": 12,
+      "check_count": 60,
+      "bookable_count": 40,
+      "pending_count": 20,
+      "replayed": false
+    }
+  },
+  {
+    "action": "reconcile-shift-handover",
+    "data": {"shelf": "willow-desk"},
+    "expect": {
+      "actual_check_count": 60,
+      "recorded_check_count": 0,
+      "discrepancy": 60,
+      "renewal_anomaly": true
+    }
+  },
+  {
+    "action": "draft-review-pack",
+    "data": {
+      "shelf": "willow-desk",
+      "pack": "P1",
+      "actor": "morning-clerk",
+      "channel": "pool-desk",
+      "shift": "morning",
+      "day": 121,
+      "items": ["C-Q01-1", "C-Q02-1", "C-Q03-1", "C-Q04-1", "C-Q05-1", "C-Q06-1"]
+    },
+    "expect": {
+      "pack": "P1",
+      "status": "draft",
+      "quota": 6,
+      "item_count": 6,
+      "covered_inquiry_count": 6,
+      "new_pending_count": 0,
+      "current_pending_count": 0
+    }
+  },
+  {
+    "action": "read-review-draft",
+    "data": {"shelf": "willow-desk", "pack": "P1", "actor": "shift-leader", "channel": "pool-desk"},
+    "expect": {"status": "draft", "item_count": 6, "covered_inquiry_count": 6}
+  },
+  {
+    "action": "acknowledge-review-draft",
+    "data": {"shelf": "willow-desk", "pack": "P1", "actor": "next-clerk", "channel": "pool-desk"},
+    "expect": {"status": "preparing", "changed": true}
+  },
+  {
+    "action": "record-pack-preparation",
+    "data": {
+      "shelf": "willow-desk",
+      "pack": "P1",
+      "actor": "next-clerk",
+      "channel": "pool-desk",
+      "items": [
+        {"check": "C-Q01-1", "status": "started", "note": "按草稿调取限阅授权函"},
+        {"check": "C-Q06-1", "status": "preparing"}
+      ]
+    },
+    "expect": {"pack": "P1"}
+  },
+  {
+    "action": "publish-handover-correction",
+    "data": {"shelf": "willow-desk", "correction": "CORR-1", "actor": "shift-leader",
+             "targets": ["C-Q01-1"]},
+    "expect": {"correction": "CORR-1", "transition_count": 1, "replayed": false}
+  },
+  {
+    "action": "publish-handover-correction",
+    "data": {"shelf": "willow-desk", "correction": "CORR-2", "actor": "shift-leader",
+             "targets": ["C-Q02-1"]},
+    "expect": {"correction": "CORR-2", "transition_count": 1}
+  },
+  {
+    "action": "publish-handover-correction",
+    "data": {"shelf": "willow-desk", "correction": "CORR-3", "actor": "shift-leader",
+             "targets": ["C-Q03-1", "C-Q04-1"]},
+    "expect": {"correction": "CORR-3", "transition_count": 2}
+  },
+  {
+    "action": "publish-handover-correction",
+    "data": {"shelf": "willow-desk", "correction": "CORR-4", "actor": "shift-leader",
+             "targets": ["C-Q05-1"]},
+    "expect": {"correction": "CORR-4", "transition_count": 1}
+  },
+  {
+    "action": "enter-pack-signing",
+    "data": {"shelf": "willow-desk", "pack": "P1", "actor": "shift-leader", "channel": "pool-desk"},
+    "expect": {"status": "signing", "changed": true}
+  },
+  {
+    "action": "sign-review-pack",
+    "data": {"shelf": "willow-desk", "pack": "P1", "actor": "shift-leader",
+             "channel": "pool-desk", "note": "四份更正发布后五项转待补，按签署时点状态签出"},
+    "expect": {
+      "status": "signed",
+      "covered_inquiry_count": 6,
+      "new_pending_count": 5,
+      "current_pending_count": 5,
+      "actionable_count": 1,
+      "pending_slot_count": 5,
+      "shift_pending_count": 25,
+      "shift_bookable_count": 35
+    }
+  },
+  {
+    "action": "read-signed-review-pack",
+    "data": {"shelf": "willow-desk", "pack": "P1", "actor": "shift-leader", "channel": "pool-desk"},
+    "expect": {"status": "signed", "new_pending_count": 5, "current_pending_count": 5,
+               "actionable_count": 1}
+  },
+  {
+    "action": "read-review-draft",
+    "data": {"shelf": "willow-desk", "pack": "P1", "actor": "shift-leader", "channel": "pool-desk"},
+    "expect": {"view": "draft", "item_count": 6, "covered_inquiry_count": 6,
+               "new_pending_count": 0}
+  },
+  {
+    "action": "current-handover-list",
+    "data": {"shelf": "willow-desk", "actor": "shift-leader", "channel": "pool-desk"},
+    "expect": {"total_checks": 60, "visible_checks": 60,
+               "current_pending_count": 25, "current_bookable_count": 35}
+  },
+  {
+    "action": "compare-review-packs",
+    "data": {"shelf": "willow-desk", "pack": "P1", "actor": "shift-leader", "channel": "pool-desk"},
+    "expect": {"acceptable": true}
+  },
+  {
+    "action": "register-handover-retry",
+    "data": {"shelf": "willow-desk", "check": "C-Q01-1", "retry": "retry-scenario-1",
+             "actor": "next-clerk"},
+    "expect": {"check": "C-Q01-1", "registered": true, "check_count": 60}
+  },
+  {
+    "action": "current-handover-list",
+    "data": {"shelf": "willow-desk", "actor": "shift-leader", "channel": "pool-desk"},
+    "expect": {"total_checks": 60, "current_pending_count": 25}
+  },
+  {
+    "action": "register-audience",
+    "data": {
+      "shelf": "willow-desk",
+      "actor": "next-clerk",
+      "expected_epoch": 1,
+      "expires": 240,
+      "role": "editor",
+      "channels": ["pool-desk"],
+      "scopes": ["handover-review"],
+      "sponsor": "willow-org"
+    },
+    "expect": {"epoch": 2, "changed": true}
+  },
+  {
+    "action": "read-review-draft",
+    "data": {"shelf": "willow-desk", "pack": "P1", "actor": "next-clerk", "channel": "pool-desk"},
+    "expect": {"item_count": 6, "visible_item_count": 4, "restricted_item_count": 2,
+               "covered_inquiry_count": 4, "new_pending_count": 0}
+  },
+  {
+    "action": "read-signed-review-pack",
+    "data": {"shelf": "willow-desk", "pack": "P1", "actor": "next-clerk", "channel": "pool-desk"},
+    "expect": {"status": "signed", "basis_redacted": true, "restricted_item_count": 2,
+               "new_pending_count": 3, "current_pending_count": 3}
+  },
+  {
+    "action": "current-handover-list",
+    "data": {"shelf": "willow-desk", "actor": "next-clerk", "channel": "pool-desk"},
+    "expect": {"visible_checks": 58, "restricted_checks": 2,
+               "current_pending_count": 23, "current_bookable_count": 35}
+  },
+  {
+    "action": "draft-review-pack",
+    "data": {
+      "shelf": "willow-desk",
+      "pack": "P2",
+      "actor": "morning-clerk",
+      "channel": "pool-desk",
+      "shift": "morning",
+      "items": ["C-Q07-1", "C-Q08-1", "C-Q09-1", "C-Q10-1", "C-Q11-1", "C-Q12-1"]
+    },
+    "expect": {"pack": "P2", "status": "draft", "covered_inquiry_count": 6}
+  },
+  {
+    "action": "sign-review-pack",
+    "data": {"shelf": "willow-desk", "pack": "P2", "actor": "shift-leader", "channel": "pool-desk"},
+    "error": 409
+  }
+]
