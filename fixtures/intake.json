@@ -1,0 +1,283 @@
+{
+  "first": {
+    "state": "lift_access_summary_ready",
+    "issuable": true,
+    "pool": "teaching-basin",
+    "lift": "lift-blue-2",
+    "day": 121,
+    "booking": [
+      620,
+      645
+    ],
+    "diagnostic": {
+      "metric": "lift-assisted-booking-continuity",
+      "expected": {
+        "required_minutes": 25,
+        "minimum_permits": 1
+      },
+      "observed": {
+        "clearance_in_request_minutes": 60,
+        "longest_permitted_minutes": 35,
+        "scheduled_hold_minutes": 5,
+        "relevant_permits": 1
+      },
+      "failed": [],
+      "violation_count": 0
+    }
+  },
+  "second": {
+    "state": "lift_access_documentation_hold",
+    "issuable": false,
+    "diagnostic": {
+      "metric": "lift-assisted-booking-continuity",
+      "expected": {
+        "required_minutes": 25,
+        "minimum_permits": 1
+      },
+      "observed": {
+        "clearance_in_request_minutes": 60,
+        "longest_permitted_minutes": 15,
+        "scheduled_hold_minutes": 25,
+        "relevant_permits": 1
+      },
+      "failed": [
+        "booking_window"
+      ],
+      "violation_count": 1
+    }
+  },
+  "initial": {
+    "shelf": "reading-room",
+    "edition": "morning-edition",
+    "expected_generation": 0,
+    "rows": [
+      {
+        "operation": "upsert",
+        "scope": "published",
+        "starts": 10,
+        "until": 100,
+        "document": "bulletin-1",
+        "record": {
+          "heading": "教学池设备保养校验单",
+          "quotation": "升降椅 Lift-Blue-2 在 118 至 125 日之间保养记录有效，登记开放 590–670 分。",
+          "facility": "willow-aquatics",
+          "pool": "teaching-basin",
+          "lift": "lift-blue-2",
+          "season": "autumn-2026",
+          "kind": "maintenance-clearance",
+          "details": {
+            "days": [
+              118,
+              126
+            ],
+            "minutes": [
+              590,
+              670
+            ],
+            "inspection": "inspection-h21"
+          }
+        }
+      },
+      {
+        "operation": "upsert",
+        "scope": "published",
+        "starts": 10,
+        "until": 100,
+        "document": "bulletin-2",
+        "record": {
+          "heading": "上午协助团体许可",
+          "quotation": "121 日上午团体许可窗口是 605–655 分，至少预留 20 分钟。",
+          "facility": "willow-aquatics",
+          "pool": "teaching-basin",
+          "lift": "lift-blue-2",
+          "season": "autumn-2026",
+          "kind": "assistance-permit",
+          "details": {
+            "days": [
+              121,
+              122
+            ],
+            "minutes": [
+              605,
+              655
+            ],
+            "visitor_group": "morning-assistance",
+            "minimum_minutes": 20
+          }
+        }
+      },
+      {
+        "operation": "upsert",
+        "scope": "published",
+        "starts": 10,
+        "until": 100,
+        "document": "bulletin-3",
+        "record": {
+          "heading": "教学池巡检暂停通告",
+          "quotation": "121 日 615 至 620 分暂停协助预约。",
+          "facility": "willow-aquatics",
+          "pool": "teaching-basin",
+          "lift": "lift-blue-2",
+          "season": "autumn-2026",
+          "kind": "temporary-hold",
+          "details": {
+            "days": [
+              121,
+              122
+            ],
+            "minutes": [
+              615,
+              620
+            ],
+            "notice": "pool-desk-9"
+          }
+        }
+      },
+      {
+        "operation": "upsert",
+        "scope": "published",
+        "starts": 10,
+        "until": 100,
+        "document": "damaged-import",
+        "record": {
+          "heading": "教学池设备保养校验单",
+          "quotation": "升降椅 Lift-Blue-2 在 118 至 125 日之间保养记录有效，登记开放 590–670 分。",
+          "facility": "willow-aquatics",
+          "pool": "teaching-basin",
+          "lift": "lift-blue-2",
+          "season": "autumn-2026",
+          "kind": "maintenance-clearance",
+          "details": {
+            "days": [
+              126,
+              118
+            ],
+            "minutes": [
+              590,
+              670
+            ],
+            "inspection": "inspection-h21"
+          }
+        }
+      }
+    ]
+  },
+  "revised": {
+    "shelf": "reading-room",
+    "edition": "afternoon-edition",
+    "expected_generation": 1,
+    "rows": [
+      {
+        "operation": "upsert",
+        "scope": "published",
+        "starts": 10,
+        "until": 100,
+        "document": "bulletin-3",
+        "record": {
+          "heading": "教学池巡检暂停通告",
+          "quotation": "暂停段更新为 620 至 645 分。",
+          "facility": "willow-aquatics",
+          "pool": "teaching-basin",
+          "lift": "lift-blue-2",
+          "season": "autumn-2026",
+          "kind": "temporary-hold",
+          "details": {
+            "days": [
+              121,
+              122
+            ],
+            "minutes": [
+              620,
+              645
+            ],
+            "notice": "pool-desk-9"
+          }
+        }
+      }
+    ]
+  },
+  "repaired": {
+    "shelf": "reading-room",
+    "edition": "verified-edition",
+    "expected_generation": 2,
+    "rows": [
+      {
+        "operation": "upsert",
+        "scope": "published",
+        "starts": 10,
+        "until": 100,
+        "document": "bulletin-3",
+        "record": {
+          "heading": "教学池巡检暂停通告",
+          "quotation": "巡检确认暂停 615 至 620 分，后续可继续按许可窗口查询。",
+          "facility": "willow-aquatics",
+          "pool": "teaching-basin",
+          "lift": "lift-blue-2",
+          "season": "autumn-2026",
+          "kind": "temporary-hold",
+          "details": {
+            "days": [
+              121,
+              122
+            ],
+            "minutes": [
+              615,
+              620
+            ],
+            "notice": "pool-desk-9"
+          }
+        }
+      }
+    ]
+  },
+  "grant": {
+    "shelf": "reading-room",
+    "actor": "lead-reader",
+    "expected_epoch": 0,
+    "expires": 80,
+    "role": "editor",
+    "channels": [
+      "access-desk"
+    ],
+    "scopes": [
+      "published"
+    ],
+    "sponsor": "none"
+  },
+  "request": {
+    "shelf": "reading-room",
+    "actor": "lead-reader",
+    "channel": "access-desk",
+    "query": {
+      "words": "教学池 协助预约",
+      "facility": "willow-aquatics",
+      "pool": "teaching-basin",
+      "lift": "lift-blue-2",
+      "season": "autumn-2026",
+      "visitor_group": "morning-assistance",
+      "day": 121,
+      "minutes": [
+        600,
+        660
+      ],
+      "required_minutes": 25
+    }
+  },
+  "file": {
+    "file": "counter-question-12",
+    "actor": "lead-reader"
+  },
+  "handoff": {
+    "file": "counter-question-12",
+    "actor": "lead-reader",
+    "copy": "receipt-12"
+  },
+  "changes": {
+    "required_minutes": 38
+  },
+  "stage": "stage-pool-access-bundle",
+  "publish": "publish-pool-access-bundle",
+  "search": "find-lift-access-permit",
+  "open": "open-lift-access-question",
+  "diagnose": "diagnose-lift-booking-window"
+}
